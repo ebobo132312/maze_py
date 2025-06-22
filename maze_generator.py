@@ -57,7 +57,7 @@ lass MazeGenerator:
         self.start = (0, 1)
         self.end = (self.height-1, self.width-2)
 
-def generate_dfs(self):
+    def generate_dfs(self):
         """Генерация лабиринта с помощью алгоритма DFS"""
         # Начинаем с начальной точки
         stack = [(1, 1)]
