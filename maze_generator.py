@@ -178,4 +178,53 @@ lass MazeGenerator:
                         heapq.heappush(queue, (f_score, (nx, ny), new_path))
         
         return False
+
+def draw_maze(self, screen, show_solution=False, show_visited=False):
+        """Отрисовка лабиринта на экране Pygame"""
+        screen.fill(COLORS['background'])
+        
+        # Отрисовка клеток
+        for i in range(self.height):
+            for j in range(self.width):
+                x = j * CELL_SIZE
+                y = i * CELL_SIZE
+                
+                if self.maze[i][j] == 1:
+                    pygame.draw.rect(screen, COLORS['wall'], 
+                                    (x, y, CELL_SIZE, CELL_SIZE))
+                else:
+                    # Отрисовка пути решения
+                    if show_solution and (i, j) in self.solution:
+                        pygame.draw.rect(screen, COLORS['solution'], 
+                                        (x, y, CELL_SIZE, CELL_SIZE))
+                    # Отрисовка посещенных клеток
+                    elif show_visited and (i, j) in self.visited:
+                        pygame.draw.rect(screen, COLORS['visited'], 
+                                        (x, y, CELL_SIZE, CELL_SIZE))
+                    # Стартовая точка
+                    elif (i, j) == self.start:
+                        pygame.draw.rect(screen, COLORS['start'], 
+                                        (x, y, CELL_SIZE, CELL_SIZE))
+                    # Конечная точка
+                    elif (i, j) == self.end:
+                        pygame.draw.rect(screen, COLORS['end'], 
+                                        (x, y, CELL_SIZE, CELL_SIZE))
+                    # Путь
+                    else:
+                        pygame.draw.rect(screen, COLORS['path'], 
+                                        (x, y, CELL_SIZE, CELL_SIZE))
+        
+        # Отрисовка сетки
+        for i in range(self.height + 1):
+            pygame.draw.line(screen, (0, 0, 0), 
+                           (0, i * CELL_SIZE), 
+                           (self.width * CELL_SIZE, i * CELL_SIZE), 
+                           WALL_THICKNESS)
+        for j in range(self.width + 1):
+            pygame.draw.line(screen, (0, 0, 0), 
+                           (j * CELL_SIZE, 0), 
+                           (j * CELL_SIZE, self.height * CELL_SIZE), 
+                           WALL_THICKNESS)
+        
+        pygame.display.flip()
     
