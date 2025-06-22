@@ -84,4 +84,35 @@ lass MazeGenerator:
                 # Возвращаемся назад
                 stack.pop()
     
+    def generate_prim(self):
+        """Генерация лабиринта с помощью алгоритма Прима"""
+        # Начальная точка
+        x, y = 1, 1
+        self.maze[x][y] = 0
+        
+        # Список стен
+        walls = []
+        for dx, dy in [(0, 2), (2, 0), (0, -2), (-2, 0)]:
+            nx, ny = x + dx, y + dy
+            if 0 < nx < self.height-1 and 0 < ny < self.width-1:
+                walls.append((nx, ny, (x + dx//2, y + dy//2)))
+        
+        while walls:
+            # Выбираем случайную стену
+            wall_idx = random.randint(0, len(walls)-1)
+            x, y, wall = walls[wall_idx]
+            del walls[wall_idx]
+            
+            # Проверяем, ведет ли стена к непосещенной клетке
+            if self.maze[x][y] == 1:
+                # Делаем клетку проходом и убираем стену
+                self.maze[x][y] = 0
+                self.maze[wall[0]][wall[1]] = 0
+                
+                # Добавляем новые стены
+                for dx, dy in [(0, 2), (2, 0), (0, -2), (-2, 0)]:
+                    nx, ny = x + dx, y + dy
+                    if 0 < nx < self.height-1 and 0 < ny < self.width-1 and self.maze[nx][ny] == 1:
+                        walls.append((nx, ny, (x + dx//2, y + dy//2)))
+    
     
