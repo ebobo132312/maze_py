@@ -116,3 +116,29 @@ lass MazeGenerator:
                         walls.append((nx, ny, (x + dx//2, y + dy//2)))
     
     
+    def solve_bfs(self):
+        """Решение лабиринта с помощью BFS"""
+        self.solution = []
+        self.visited = set()
+        queue = deque()
+        queue.append((self.start, [self.start]))  # (position, path)
+        
+        while queue:
+            (x, y), path = queue.popleft()
+            
+            if (x, y) == self.end:
+                self.solution = path
+                return True
+                
+            if (x, y) in self.visited:
+                continue
+                
+            self.visited.add((x, y))
+            
+            for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < self.height and 0 <= ny < self.width:
+                    if self.maze[nx][ny] == 0 and (nx, ny) not in self.visited:
+                        queue.append(((nx, ny), path + [(nx, ny)]))
+        
+        return False
