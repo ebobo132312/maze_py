@@ -228,3 +228,64 @@ lass MazeGenerator:
         
         pygame.display.flip()
     
+
+# Основная функция
+def main():
+    # Создаем генератор лабиринтов
+    maze = MazeGenerator(25, 25)
+    
+    # Инициализация экрана Pygame
+    screen_width = maze.width * CELL_SIZE
+    screen_height = maze.height * CELL_SIZE
+    screen = pygame.display.set_mode((screen_width, screen_height))
+    pygame.display.set_caption("Генератор Лабиринтов")
+    
+    # Генерация лабиринта
+    maze.generate_dfs()
+    
+    # Флаги для отображения
+    show_solution = False
+    show_visited = False
+    
+    # Главный цикл
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_g:
+                    # Генерируем новый лабиринт
+                    maze = MazeGenerator(25, 25)
+                    maze.generate_dfs()
+                    show_solution = False
+                    show_visited = False
+                elif event.key == pygame.K_d:
+                    # Генерируем DFS лабиринт
+                    maze = MazeGenerator(25, 25)
+                    maze.generate_dfs()
+                    show_solution = False
+                    show_visited = False
+                elif event.key == pygame.K_p:
+                    # Генерируем лабиринт алгоритмом Прима
+                    maze = MazeGenerator(25, 25)
+                    maze.generate_prim()
+                    show_solution = False
+                    show_visited = False
+                elif event.key == pygame.K_s:
+                    # Решаем лабиринт с помощью BFS
+                    maze.solve_bfs()
+                    show_solution = True
+                elif event.key == pygame.K_a:
+                    # Решаем лабиринт с помощью A*
+                    maze.solve_a_star()
+                    show_solution = True
+                elif event.key == pygame.K_v:
+                    # Переключаем отображение посещенных клеток
+                    show_visited = not show_visited
+        
+        # Отрисовка лабиринта
+        maze.draw_maze(screen, show_solution, show_visited)
+    
+    pygame.quit()
+    sys.exit()
