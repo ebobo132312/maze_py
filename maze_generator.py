@@ -142,3 +142,40 @@ lass MazeGenerator:
                         queue.append(((nx, ny), path + [(nx, ny)]))
         
         return False
+
+    def solve_a_star(self):
+        """Решение лабиринта с помощью алгоритма A*"""
+        self.solution = []
+        self.visited = set()
+        
+        # Эвристическая функция (манхэттенское расстояние)
+        def heuristic(pos):
+            return abs(pos[0] - self.end[0]) + abs(pos[1] - self.end[1])
+        
+        # Приоритетная очередь: (f_score, position, path)
+        queue = [(heuristic(self.start), self.start, [self.start])]
+        heapq.heapify(queue)
+        
+        while queue:
+            _, (x, y), path = heapq.heappop(queue)
+            
+            if (x, y) == self.end:
+                self.solution = path
+                return True
+                
+            if (x, y) in self.visited:
+                continue
+                
+            self.visited.add((x, y))
+            
+            for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < self.height and 0 <= ny < self.width:
+                    if self.maze[nx][ny] == 0 and (nx, ny) not in self.visited:
+                        new_path = path + [(nx, ny)]
+                        g_score = len(new_path)  # cost so far
+                        f_score = g_score + heuristic((nx, ny))
+                        heapq.heappush(queue, (f_score, (nx, ny), new_path))
+        
+        return False
+    
