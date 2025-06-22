@@ -38,3 +38,22 @@ lass MazeGenerator:
         self.visited = set()
         self.initialize_maze()
     
+def initialize_maze(self):
+        """Создание начального лабиринта (все стены)"""
+        # 0 = проход, 1 = стена
+        self.maze = [[1 for _ in range(self.width)] for _ in range(self.height)]
+        
+        # Создаем границы
+        for i in range(self.height):
+            self.maze[i][0] = 1
+            self.maze[i][self.width-1] = 1
+        for j in range(self.width):
+            self.maze[0][j] = 1
+            self.maze[self.height-1][j] = 1
+        
+        # Устанавливаем вход и выход
+        self.maze[0][1] = 0
+        self.maze[self.height-1][self.width-2] = 0
+        self.start = (0, 1)
+        self.end = (self.height-1, self.width-2)
+    
