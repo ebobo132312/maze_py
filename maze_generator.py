@@ -56,4 +56,32 @@ lass MazeGenerator:
         self.maze[self.height-1][self.width-2] = 0
         self.start = (0, 1)
         self.end = (self.height-1, self.width-2)
+
+def generate_dfs(self):
+        """Генерация лабиринта с помощью алгоритма DFS"""
+        # Начинаем с начальной точки
+        stack = [(1, 1)]
+        self.maze[1][1] = 0
+        
+        while stack:
+            current = stack[-1]
+            x, y = current
+            
+            # Получаем непосещенных соседей (через две клетки)
+            neighbors = []
+            for dx, dy in [(0, 2), (2, 0), (0, -2), (-2, 0)]:
+                nx, ny = x + dx, y + dy
+                if 0 < nx < self.height-1 and 0 < ny < self.width-1 and self.maze[nx][ny] == 1:
+                    neighbors.append((nx, ny, (x + dx//2, y + dy//2)))
+            
+            if neighbors:
+                # Выбираем случайного соседа
+                nx, ny, wall = random.choice(neighbors)
+                self.maze[nx][ny] = 0  # Делаем клетку проходом
+                self.maze[wall[0]][wall[1]] = 0  # Убираем стену
+                stack.append((nx, ny))
+            else:
+                # Возвращаемся назад
+                stack.pop()
+    
     
