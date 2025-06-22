@@ -179,7 +179,7 @@ lass MazeGenerator:
         
         return False
 
-def draw_maze(self, screen, show_solution=False, show_visited=False):
+    def draw_maze(self, screen, show_solution=False, show_visited=False):
         """Отрисовка лабиринта на экране Pygame"""
         screen.fill(COLORS['background'])
         
